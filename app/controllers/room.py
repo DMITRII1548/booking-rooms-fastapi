@@ -37,3 +37,12 @@ def update_room(
     current_user: User = Depends(get_current_user),
 ):
     return room_service.update_room(db, id, data)
+
+
+@router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_room(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    room_service.delete_room(db, id)

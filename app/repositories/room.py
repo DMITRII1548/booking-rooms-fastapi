@@ -1,5 +1,6 @@
 from sqlalchemy.orm import Session
 
+from app.models.booking import Booking
 from app.models.room import Room
 
 def get_rooms(db: Session) -> list[Room]:
@@ -28,3 +29,9 @@ def update_room(db: Session, room: Room, number: str | None, capacity: int | Non
     db.flush()
     db.refresh(room)
     return room
+
+def delete_room_with_bookings(db: Session, room: Room) -> None:
+    db.query(Booking).filter(Booking.room_id == room.id).delete(synchronize_session=False)
+    db.expire(room, ["bookings"])
+    db.delete(room)
+    db.flush()

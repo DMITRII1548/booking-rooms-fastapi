@@ -38,3 +38,8 @@ def update_room(db: Session, room_id: int, data: UpdateRoomRequest) -> Room:
     room = room_repository.update_room(db, room, data.number, data.capacity)
     db.commit()
     return room
+
+def delete_room(db: Session, room_id: int) -> None:
+    room = get_room_by_id(db, room_id)
+    room_repository.delete_room_with_bookings(db, room)
+    db.commit()
